@@ -1,9 +1,11 @@
 const express = require('express')
 const app = express()
 const router = require('./routes/userRoutes')
+const poolImportado = require('./config/pool');
+const pool = poolImportado.query ? poolImportado : poolImportado.pool;
+const { generarTokenUsuario }= require('./middlewares/validateAdmin');
+
 require('dotenv').config()
-
-
 
 app.use(express.json())
 

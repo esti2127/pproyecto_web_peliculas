@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs')
-const { pool } = require('../config/pool')
-
+const poolImportado = require('../config/pool')
+const pool = poolImportado.query ? poolImportado : poolImportado.pool;
 /*
 This function register a user in database,
 it returns the current registred user minus his password.
@@ -15,12 +15,20 @@ const registerUserService = async (body) => {
         'INSERT INTO usuarios(nombre, email, password_hash, rol) VALUES ($1, $2, $3, $4) RETURNING id_usuario, nombre, email, rol',
         [nombre, email, hashPassword, rol]
     )
-    console.log(`resp in register service : ${resp}`)
-    if (resp) {
+    if (resp && resp.rows.length > 0) {
         return resp.rows[0]
     }
 
 }
+
+
+const getAllUsersService = async () => {
+    const resp = await pool.query(
+        'SELECT id_usuario, nombre, email, rol FROM usuarios'
+    );
+    return resp.rows;
+};
+
 
 /*
 This function check if user exist in database,
@@ -57,4 +65,8 @@ const generateHashPassword = async (password) => {
     return hashPassword
 }
 
-module.exports = { registerUserService, loginUserService }
+module.exports = { 
+    getAllUsersService, 
+    registerUserService, 
+    loginUserService 
+    }

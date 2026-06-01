@@ -1,5 +1,5 @@
-const { Pool } = require('pg');
 require('dotenv').config();
+const { Pool } = require('pg');
 
 const dbConfig = {
     user: process.env.DB_USER,
@@ -22,4 +22,4 @@ pool.on('error', (err) => {
     console.error('Error crítico en la Pool de películas:', err.message);
 });
 
-module.exports = {pool};
+module.exports = pool;
