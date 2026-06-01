@@ -1,12 +1,11 @@
 const express = require('express')
 const { registerUser, loginUser } = require('../controllers/userController')
-const { searchMovie } = require('../controllers/searchMovie')
 const router = express.Router()
+const { validarRegistro }= require('../middlewares/validators');
 
 
-
-router.post('/signup', registerUser)
-router.post('/login', loginUser)
+router.post('/signup', validarRegistro, registerUser);
+router.post('/login', loginUser);
 
 
 
